@@ -3,6 +3,7 @@ package com.microservices.quiz.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -23,22 +24,22 @@ public class QuestionController {
   QuestionService service;
   
   @GetMapping("all")
-  public List<Question>  getAllQuestions() {
+  public ResponseEntity<List<Question>> getAllQuestions() {
     return service.getAllQuestion();
   }
 
   @GetMapping("category/{category}")
-  public List<Question>  getQuestionsByCategory(@PathVariable String category) {
+  public ResponseEntity<List<Question>>  getQuestionsByCategory(@PathVariable String category) {
     return service.getQuestionsByCategory(category);
   }
 
   @PostMapping("add")
-  public String addQuestion(@RequestBody Question question) {
+  public ResponseEntity<String> addQuestion(@RequestBody Question question) {
     return service.addQuestion(question);
   }
 
   @PutMapping("update")
-  public String updateQuestion(@RequestBody Question question) {
+  public ResponseEntity<String> updateQuestion(@RequestBody Question question) {
     return service.updateQuestion(question);
   }
 
