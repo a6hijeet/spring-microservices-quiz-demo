@@ -17,4 +17,26 @@ public class QuestionService {
   public List<Question> getAllQuestion() {
     return repo.findAll();
   }
+
+  public List<Question> getQuestionsByCategory(String category) {
+    return repo.findByCategory(category);
+  }
+
+  public String addQuestion(Question question) {
+    Question q = repo.save(question);
+    if(q == null)
+        return "Failed";
+    return "Success";
+  }
+
+  public String updateQuestion(Question question) {
+    Question q = repo.save(question);
+    if(q == null)
+        return "Failed";
+    return "Success";
+  }
+  
+  public void deleteQuestion(int id) {
+    repo.deleteById(id);
+  }
 }
